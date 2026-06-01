@@ -1,0 +1,32 @@
+def pca(data):
+    # Hitung rata-rata
+    mean_x = sum(x[0] for x in data) / len(data)
+    mean_y = sum(x[1] for x in data) / len(data)
+
+    # Centering data
+    centered = []
+    for x, y in data:
+        centered.append([x - mean_x, y - mean_y])
+
+    # Gunakan komponen utama [1,1]
+    hasil = []
+    for x, y in centered:
+        pc1 = (x + y) / (2 ** 0.5)
+        hasil.append(pc1)
+
+    return hasil
+
+
+# Contoh data
+data = [
+    [2, 3],
+    [3, 5],
+    [5, 8],
+    [6, 9]
+]
+
+hasil = pca(data)
+
+print("Hasil PCA:")
+for i in hasil:
+    print(round(i, 2))
